@@ -1,6 +1,6 @@
 # 🍽️ RestoSync Enterprise SaaS Restaurant Management Backend
 
-**RestoSync ** is a production-ready, multi-tenant backend platform designed for Moroccan restaurants and multi-branch chains. Built with **Spring Boot**, **PostgreSQL**, **Spring Security 6 (JWT + RBAC)**, **Server-Sent Events (SSE)**, **Resilience4j**, and **Docker**, it handles the complete restaurant lifecycle from POS ordering and real-time kitchen displays to asynchronous recipe-based inventory deductions and revenue analytics.
+RestoSync is a production-ready, multi-tenant backend platform designed for Moroccan restaurants and multi-branch chains. Built with **Spring Boot**, **PostgreSQL**, **Spring Security 6 (JWT + RBAC)**, **Server-Sent Events (SSE)**, **Resilience4j**, and **Docker**, it handles the complete restaurant lifecycle from POS ordering and real-time kitchen displays to asynchronous recipe-based inventory deductions and revenue analytics.
 
 ---
 
