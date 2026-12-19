@@ -1,6 +1,6 @@
 # 🍽️ RestoSync Enterprise SaaS Restaurant Management Backend
 
-**RestoSync** is a production-ready, multi-tenant backend platform designed for Moroccan restaurants and multi-branch chains. Built with **Spring Boot**, **PostgreSQL**, **Spring Security 6 (JWT + RBAC)**, **Server-Sent Events (SSE)**, **Resilience4j**, and **Docker**, it handles the complete restaurant lifecycle from POS ordering and real-time kitchen displays to asynchronous recipe-based inventory deductions and revenue analytics.
+**RestoSync** is a production-ready, multi-tenant backend platform designed for restaurants and multi-branch chains. Built with **Spring Boot**, **PostgreSQL**, **Spring Security 6 (JWT + RBAC)**, **Server-Sent Events (SSE)**, **Resilience4j**, and **Docker**, it handles the complete restaurant lifecycle from POS ordering and real-time kitchen displays to asynchronous recipe-based inventory deductions and revenue analytics.
 
 ---
 
@@ -41,31 +41,43 @@
 - (Optional) **Java 21** & **Maven** for local non-Docker runs.
 
 ### 2. Environment Configuration (`.env`)
-Create a `.env` file in the root directory (next to `docker-compose.yml`). **Never commit this file.**
 
+Create a `.env` file in the root directory (next to `docker-compose.yml`). **Never commit this file to Git.**
+
+```env
 DB_NAME=restosync_db
 DB_USER=restosync_admin
 DB_PASSWORD=YourStrongPassword2026!
 JWT_SECRET=RestoSyncMoroccoEnterpriseSuperSecretKeyForJwtAuthentication2026!
 SERVER_PORT=8081
-
-> **Note:** Port `8081` is used by default to avoid conflicts with local services like Jenkins on `8080`.
+```
 
 ### 3. Build & Launch
+
+Build and start the PostgreSQL and Spring Boot containers in detached mode:
+
+```bash
 docker compose up --build -d
+```
 
-PostgreSQL automatically creates the `restosync_db` database and Hibernate generates/updates the schema. Once healthy, check the API status:
+PostgreSQL automatically creates the `restosync_db` database and Hibernate generates/updates the schema. Once healthy, verify the API status:
+
+```bash
 curl http://localhost:8081/actuator/health
+```
 
-### 4. View Logs / Stop Containers
+### 4. View Logs & Stop Containers
+
+```bash
 # Follow backend logs
 docker compose logs -f restosync-backend
 
 # Stop containers (preserves database volume)
 docker compose down
 
-# Stop and wipe database volume
+# Stop containers and wipe database volume
 docker compose down -v
+```
 
 ---
 
@@ -140,6 +152,3 @@ RestoSync/
 4. Call `GET /api/analytics/revenue` to confirm updated branch revenue.
 
 ---
-
-## 📄 License
-This project is developed as an enterprise SaaS backend portfolio & engineering project.
