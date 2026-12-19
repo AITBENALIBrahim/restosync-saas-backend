@@ -1,10 +1,10 @@
-# 🍽️ RestoSync Enterprise SaaS Restaurant Management Backend
+# RestoSync Enterprise SaaS Restaurant Management Backend
 
 **RestoSync** is a production-ready, multi-tenant backend platform designed for restaurants and multi-branch chains. Built with **Spring Boot**, **PostgreSQL**, **Spring Security 6 (JWT + RBAC)**, **Server-Sent Events (SSE)**, **Resilience4j**, and **Docker**, it handles the complete restaurant lifecycle from POS ordering and real-time kitchen displays to asynchronous recipe-based inventory deductions and revenue analytics.
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 - **Multi-Tenancy (Branch Isolation):** Request-level isolation using `ThreadLocal` (`TenantContext` + `TenantFilter`) via the `X-Branch-Id` HTTP header, with guaranteed cleanup in `finally` blocks.
 - **Security & RBAC:** Stateless authentication with **JWT** (externalized secret via `.env`) and role-based access control for `ROLE_MANAGER`, `ROLE_CASHIER`, and `ROLE_KITCHEN`. Includes CORS configuration ready for React.js (`localhost:5173` / `localhost:3000`).
@@ -20,7 +20,7 @@
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -34,7 +34,7 @@
 
 ---
 
-## 🚀 Getting Started (Docker Compose)
+## Getting Started (Docker Compose)
 
 ### 1. Prerequisites
 - **Docker** & **Docker Compose** installed and running.
@@ -42,13 +42,13 @@
 
 ### 2. Environment Configuration (`.env`)
 
-Create a `.env` file in the root directory (next to `docker-compose.yml`). **Never commit this file to Git.**
+Create a `.env` file in the root directory (next to `docker-compose.yml`).
 
 ```env
 DB_NAME=restosync_db
 DB_USER=restosync_admin
 DB_PASSWORD=YourStrongPassword2026!
-JWT_SECRET=RestoSyncMoroccoEnterpriseSuperSecretKeyForJwtAuthentication2026!
+JWT_SECRET=RestoSyncEnterpriseSuperSecretKeyForJwtAuthentication2026!
 SERVER_PORT=8081
 ```
 
@@ -81,7 +81,7 @@ docker compose down -v
 
 ---
 
-## 🌱 Default Seeded Data (`DataSeeder`)
+## Default Seeded Data (`DataSeeder`)
 
 On a fresh database, `DataSeeder` automatically initializes the default branch **`AGADIR-01`** (*RestoSync Marina Agadir*), 8 tables, sample Moroccan dishes (beef tagine, chicken tagine, Moroccan mint tea) with linked inventory recipes, and 3 staff accounts:
 
@@ -93,7 +93,7 @@ On a fresh database, `DataSeeder` automatically initializes the default branch *
 
 ---
 
-## 📡 API Endpoints Overview
+## API Endpoints Overview
 
 Include the header `X-Branch-Id: AGADIR-01` for branch-scoped operations and `Authorization: Bearer <token>` for protected routes.
 
@@ -119,7 +119,7 @@ Include the header `X-Branch-Id: AGADIR-01` for branch-scoped operations and `Au
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 RestoSync/
@@ -145,7 +145,7 @@ RestoSync/
 
 ---
 
-## 🧪 Testing with Postman
+## Testing with Postman
 1. Call `POST /api/auth/signin` with `admin_agadir` / `Admin123!` to obtain a JWT token.
 2. Send `GET /api/menu` with `X-Branch-Id: AGADIR-01` twice and watch container logs to confirm `[Database Hit]` runs only once (Spring Cache).
 3. Create an order (`POST /api/pos/orders/create`), pay it (`POST /api/payments/pay`), and check `GET /api/inventory` to verify asynchronous recipe deduction.
